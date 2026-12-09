@@ -312,21 +312,4 @@ Una API no necesariamente recibe y devuelve información en el mismo formato. JS
 5. Desarrolle un cliente con Python y `requests` u otra tecnología de su elección que permita realizar las operaciones CRUD.
 6. Analice qué información necesita conocer el cliente y qué detalles pertenecen exclusivamente al servidor.
 
-## 12. Consideraciones y oportunidades de mejora
 
-El proyecto tiene fines académicos. Utiliza PDO y sentencias preparadas, pero no constituye una API lista para producción.
-
-- Validar los parámetros de entrada y controlar los métodos HTTP admitidos.
-- Incorporar códigos de estado HTTP adecuados y gestión de excepciones.
-- Verificar las filas afectadas: `execute()` puede devolver `true` aunque no se haya actualizado o eliminado ningún registro.
-- Incorporar autenticación, autorización y una política CORS apropiada.
-- Evitar credenciales en el código fuente y retirar `info.php` de ambientes de producción.
-- Evolucionar hacia endpoints orientados a recursos y métodos HTTP convencionales de REST.
-
-Las cabeceras CORS que anuncian GET, POST, PUT y DELETE no implementan por sí solas el manejo de estos métodos. En esta versión se utiliza POST también para consultar un estudiante específico, actualizar y eliminar.
-
-## 13. Reflexión final
-
-Si se dispone de la URL de una API, sus endpoints, los métodos HTTP, los parámetros y los formatos de respuesta, ¿es necesario conocer el lenguaje con el que fue desarrollada para construir una aplicación cliente?
-
-Una misma API puede ser consumida desde múltiples tecnologías. Este principio permite comprender la interoperabilidad, el desacoplamiento y la separación de responsabilidades en el desarrollo de plataformas web.
